@@ -4,10 +4,10 @@ title: "Download Metrics"
 description: "Track download performance with localStorage-backed telemetry"
 source: "https://nellowtcs.me/updato/docs/guide/metrics/"
 path: /guide/metrics/
-updated: 2026-11-02
+updated: 2026-12-08
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-11-02T19:45:47.916Z"
+  generated_at: "2026-12-08T07:28:03.279Z"
 ---
 ---
 title: "Download Metrics"
