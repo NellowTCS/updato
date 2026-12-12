@@ -11,6 +11,6 @@
   },
   "dependencies": {
     "@docmd/core": "^0.9.7",
-    "@docmd/plugin-git": "^0.9.3"
+    "@docmd/plugin-git": "^0.10.0"
   }
 }
