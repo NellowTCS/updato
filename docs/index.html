@@ -10,7 +10,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="generator" content="docmd v0.9.7">
+    <meta name="generator" content="docmd v0.10.3">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <script>
@@ -70,21 +70,28 @@
       theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    // 2. Apply to Root
+    // 2. Apply to Root immediately (before any stylesheets load — zero FOUC)
     document.documentElement.setAttribute('data-theme', theme);
 
-    // 3. Highlight.js Toggle Strategy
-    var lightLink = document.getElementById('hljs-light');
-    var darkLink = document.getElementById('hljs-dark');
-
-    if (lightLink && darkLink) {
-      if (theme === 'dark') {
-        lightLink.disabled = true;
-        darkLink.disabled = false;
-      } else {
-        lightLink.disabled = false;
-        darkLink.disabled = true;
+    // 3. Highlight.js Toggle Strategy (works both before and after <link id="hljs-*"> is parsed)
+    function syncHljs() {
+      var lightLink = document.getElementById('hljs-light');
+      var darkLink = document.getElementById('hljs-dark');
+      if (lightLink && darkLink) {
+        if (theme === 'dark') {
+          lightLink.disabled = true;
+          darkLink.disabled = false;
+        } else {
+          lightLink.disabled = false;
+          darkLink.disabled = true;
+        }
+        return true;
       }
+      return false;
+    }
+
+    if (!syncHljs()) {
+      document.addEventListener('DOMContentLoaded', syncHljs, { once: true });
     }
 
     document.documentElement.style.visibility = "visible";
@@ -93,29 +100,25 @@
     console.error('Theme init failed', e);
   }
 })();</script>
-    <style>
-      html {
-        visibility: hidden;
-      }
-    </style>
     <title>Updato</title>
     
     
 
-    <link id="site-favicon" rel="icon" href="./assets/favicon.ico?v=mxedng8g">
-    <link rel="stylesheet" href="./assets/css/docmd-main.css?v=mxedng8g">
+    <link id="site-favicon" rel="icon" href="./assets/favicon.ico?v=mxv1wueo">
+    <link rel="stylesheet" href="./assets/css/docmd-main.css?v=mxv1wueo">
     
-    <link rel="stylesheet" href="./assets/css/docmd-highlight-light.css?v=mxedng8g" id="hljs-light" >
-    <link rel="stylesheet" href="./assets/css/docmd-highlight-dark.css?v=mxedng8g" id="hljs-dark" disabled>
+    <link rel="stylesheet" href="./assets/css/docmd-highlight-light.css?v=mxv1wueo" id="hljs-light" >
+    <link rel="stylesheet" href="./assets/css/docmd-highlight-dark.css?v=mxv1wueo" id="hljs-dark" disabled>
     
     
 <meta name="description" content="Push updates from GitHub, applied live in the browser with no server">
 <link rel="canonical" href="https://nellowtcs.me/updato/docs/">
 <meta property="og:title" content="Updato">
+<meta property="og:site_name" content="Updato">
 <meta property="og:description" content="Push updates from GitHub, applied live in the browser with no server">
 <meta property="og:url" content="https://nellowtcs.me/updato/docs/">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Updato">
 <meta name="twitter:description" content="Push updates from GitHub, applied live in the browser with no server">
 <script type="application/ld+json">
@@ -125,10 +128,9 @@
 
 
 
-<link rel="stylesheet" href="./assets/css/docmd-theme-sky.css?v=mxedng8g" >
-<link rel="stylesheet" href="./assets/css/docmd-git.css?v=mxedng8g" >
-<link rel="stylesheet" href="./assets/css/docmd-openapi.css?v=mxedng8g" >
-<link rel="stylesheet" href="./assets/css/docmd-ai.css?v=mxedng8g" >
+<link rel="stylesheet" href="./assets/css/docmd-theme-sky.css?v=mxv1wueo">
+<link rel="stylesheet" href="./assets/css/docmd-git.css?v=mxv1wueo">
+<link rel="stylesheet" href="./assets/css/docmd-ai.css?v=mxv1wueo">
 
     
     
@@ -647,7 +649,7 @@
                       <ol>
                         
                         
-                          <li class="breadcrumb-item active" aria-current=&quot;page&quot;>
+                          <li class="breadcrumb-item active" aria-current="page">
                             
                               <span>Home</span>
                             
@@ -844,13 +846,13 @@
             <div class="page-footer-actions">
               
               
-                <span class="git-last-updated" data-timestamp="1796714797000">
+                <span class="git-last-updated" data-timestamp="1797723016000">
                   <svg class="git-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
                     <polyline points="12 6 12 12 16 14"></polyline>
                   </svg>
                   <span class="git-label">Last updated:</span>
-                  <span class="git-time" data-timestamp="1796714797000"></span>
+                  <span class="git-time" data-timestamp="1797723016000"></span>
                   
                   <div class="git-commit-tooltip" role="tooltip">
                     <div class="git-tooltip-title">Recent commits</div>
@@ -863,10 +865,10 @@
                             
                           </div>
                           <div class="git-commit-details">
-                            <div class="git-commit-message" title="Remove .github/dependabot.yml in favor of Renovate">Remove .github/dependabot.yml in favo...</div>
+                            <div class="git-commit-message" title="Merge pull request #118 from NellowTCS/renovate/docmd-core-0.x">Merge pull request #118 from NellowTC...</div>
                             <div class="git-commit-meta">
                               <span class="git-commit-author">NellowTCS</span>
-                              <span class="git-commit-date" data-timestamp="1796714797000"></span>
+                              <span class="git-commit-date" data-timestamp="1797723016000"></span>
                             </div>
                           </div>
                         </li>
@@ -897,14 +899,16 @@
         </div>
       </div>
       
-      <script src="./assets/js/docmd-main.js?v=mxedng8g"></script>
       
-      <script src="./assets/js/docmd-git.js?v=mxedng8g"></script>
-      <script src="./assets/js/docmd-image-lightbox.js?v=mxedng8g" ></script>
-<script src="./assets/js/vendor/minisearch.js?v=mxedng8g" ></script>
-<script src="./assets/js/docmd-search.js?v=mxedng8g" ></script>
-<script src="./assets/js/docmd-git.js?v=mxedng8g" ></script>
-<script src="./assets/js/docmd-ai.js?v=mxedng8g" ></script>
+      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.3","buildTime":"2026-12-19T23:31:30.694Z","buildDate":"2026-12-19","buildYear":"2026","gitCommit":"433e7ef","gitBranch":"main"},"DOCMD_VERSION":"0.10.3","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-19","GIT_COMMIT":"433e7ef","GIT_BRANCH":"main","git":{"commit":"433e7ef","branch":"main"},"site":{"title":"Updato","base":"/updato/docs/"},"page":{"title":"Updato","slug":"/updato/docs/","path":"index.html"},"frontmatter":{"title":"Updato","description":"Push updates from GitHub, applied live in the browser with no server","_git":{"lastUpdated":"2026-12-19T23:30:16.000Z","lastUpdatedTimestamp":1797723016000,"commits":[{"hash":"433e7ef9d09c99ae6cef14610a30f57a0ddc6e99","shortHash":"433e7ef","author":"NellowTCS","email":"neeljaiswal23@gmail.com","date":"2026-12-19T23:30:16.000Z","timestamp":1797723016000,"message":"Merge pull request #118 from NellowTCS/renovate/docmd-core-0.x","avatarUrl":"https://www.gravatar.com/avatar/baecf29c7bedbb00a8d5bd5984799c55?d=mp&s=64"}]}}};</script>
+      
+      <script src="./assets/js/docmd-runtime.js?v=mxv1wueo" defer></script>
+      <script src="./assets/js/docmd-main.js?v=mxv1wueo" defer></script>
+      <script src="./assets/js/docmd-image-lightbox.js?v=mxv1wueo" defer></script>
+<script src="./assets/js/vendor/minisearch.js?v=mxv1wueo" defer></script>
+<script src="./assets/js/docmd-search.js?v=mxv1wueo" defer></script>
+<script src="./assets/js/docmd-git.js?v=mxv1wueo" defer></script>
+<script src="./assets/js/docmd-ai.js?v=mxv1wueo" defer></script>
 
   <!-- Search Modal (Injected by @docmd/plugin-search) -->
   <div id="docmd-search-modal" class="docmd-search-modal" style="display: none;" data-show-confidence="false" data-show-filters="true"
@@ -980,7 +984,7 @@
     </script>
 
 <script>window.__git_config={"repo":null,"branch":"main","editLink":false,"lastUpdated":true,"commitHistory":true,"maxCommits":5,"dateFormat":"relative"};window.__git_i18n={"lastUpdated":"Last updated","recentCommits":"Recent commits","viewCommitHistory":"View commit history","editOnGitHub":"Edit on GitHub","editOnGitLab":"Edit on GitLab","editOnBitbucket":"Edit on Bitbucket","editThisPage":"Edit this page","justNow":"just now","minutesAgo":"{n}m ago","hoursAgo":"{n}h ago","daysAgo":"{n}d ago"}</script>
-<div id="docmd-ai-root"></div><script>window.__docmd_ai_config={"endpoint":"","cloud":{},"captcha":true,"position":"bottom-center","siteTitle":"Updato","siteBase":"/updato/docs/","siteUrl":"https://nellowtcs.me/updato/docs","versions":null,"i18n":null,"navigation":[{"title":"Home","path":"/","icon":"home"},{"title":"Live Demo","path":"https://nellowtcs.me/updato","icon":"external-link","external":true},{"title":"Getting Started","children":[{"title":"Quick Start","path":"/getting-started/quickstart/"},{"title":"Core Concepts","path":"/getting-started/concepts/"}]},{"title":"Guide","children":[{"title":"Client Library","path":"/guide/client-library/"},{"title":"GitHub Action","path":"/guide/github-action/"},{"title":"Worker","path":"/guide/worker/"},{"title":"Hot-Swap","path":"/guide/hot-swap/"},{"title":"Manifest","path":"/guide/manifest/"},{"title":"Download Metrics","path":"/guide/metrics/"}]},{"title":"GitHub","path":"https://github.com/NellowTCS/updato","icon":"github","external":true}],"searchCapabilities":{"keyword":true,"semantic":false},"isWorkspace":false,"workspaceProjects":[],"messageActions":false,"contextLimit":5};</script>
+<div id="docmd-ai-root"></div><script>window.__docmd_ai_config={"endpoint":"","cloud":{},"captcha":true,"position":"bottom-center","siteTitle":"Updato","siteBase":"/updato/docs/","siteUrl":"https://nellowtcs.me/updato/docs","versions":null,"i18n":null,"navigation":[{"title":"Home","path":"/","icon":"home"},{"title":"Live Demo","path":"https://nellowtcs.me/updato","icon":"external-link","external":true},{"title":"Getting Started","children":[{"title":"Quick Start","path":"/getting-started/quickstart/"},{"title":"Core Concepts","path":"/getting-started/concepts/"}]},{"title":"Guide","children":[{"title":"Client Library","path":"/guide/client-library/"},{"title":"GitHub Action","path":"/guide/github-action/"},{"title":"Worker","path":"/guide/worker/"},{"title":"Hot-Swap","path":"/guide/hot-swap/"},{"title":"Manifest","path":"/guide/manifest/"},{"title":"Download Metrics","path":"/guide/metrics/"}]},{"title":"GitHub","path":"https://github.com/NellowTCS/updato","icon":"github","external":true}],"searchCapabilities":{"keyword":true,"semantic":false},"isWorkspace":false,"workspaceProjects":[],"messageActions":false,"fetchExternalUrls":false,"contextLimit":5};</script>
       
       
       

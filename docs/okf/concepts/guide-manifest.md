@@ -4,10 +4,10 @@ title: Manifest
 description: "Manifest format, validation, and lifecycle"
 source: "https://nellowtcs.me/updato/docs/guide/manifest/"
 path: /guide/manifest/
-updated: 2026-12-08
+updated: 2026-12-19
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-08T07:28:03.279Z"
+  generated_at: "2026-12-19T23:31:31.288Z"
 ---
 ---
 title: "Manifest"

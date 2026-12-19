@@ -4,10 +4,10 @@ title: Updato
 description: "Push updates from GitHub, applied live in the browser with no server"
 source: "https://nellowtcs.me/updato/docs/"
 path: /
-updated: 2026-12-08
+updated: 2026-12-19
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-08T07:28:03.280Z"
+  generated_at: "2026-12-19T23:31:31.288Z"
 ---
 ---
 title: "Updato"

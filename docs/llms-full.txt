@@ -4,7 +4,7 @@
 
 ---
 
-## [Core Concepts](https://nellowtcs.me/updato/docs/getting-started/concepts/)
+## [Core Concepts](https://nellowtcs.me/updato/docs/getting-started/concepts/) (Getting Started)
 
 ---
 title: "Core Concepts"
@@ -100,7 +100,7 @@ The `clearCache()` method removes all cache keys and the current version. The `D
 
 ---
 
-## [Quick Start](https://nellowtcs.me/updato/docs/getting-started/quickstart/)
+## [Quick Start](https://nellowtcs.me/updato/docs/getting-started/quickstart/) (Getting Started)
 
 ---
 title: "Quick Start"
@@ -249,7 +249,7 @@ The Action picks it up, builds, and deploys to the `cdn` branch. The next time a
 
 ---
 
-## [Client Library](https://nellowtcs.me/updato/docs/guide/client-library/)
+## [Client Library](https://nellowtcs.me/updato/docs/guide/client-library/) (Guide)
 
 ---
 title: "Client Library"
@@ -449,7 +449,7 @@ const updater = Updato.init(
 
 ---
 
-## [GitHub Action](https://nellowtcs.me/updato/docs/guide/github-action/)
+## [GitHub Action](https://nellowtcs.me/updato/docs/guide/github-action/) (Guide)
 
 ---
 title: "GitHub Action"
@@ -589,7 +589,7 @@ The `files` array lists every file in the build output. The `modules` array list
 
 ---
 
-## [Hot-Swap Internals](https://nellowtcs.me/updato/docs/guide/hot-swap/)
+## [Hot-Swap Internals](https://nellowtcs.me/updato/docs/guide/hot-swap/) (Guide)
 
 ---
 title: "Hot-Swap Internals"
@@ -663,7 +663,7 @@ If every file in an `applyUpdate` call returns `swapped: false`, the page reload
 
 ---
 
-## [Manifest](https://nellowtcs.me/updato/docs/guide/manifest/)
+## [Manifest](https://nellowtcs.me/updato/docs/guide/manifest/) (Guide)
 
 ---
 title: "Manifest"
@@ -747,7 +747,7 @@ The Worker caches the manifest in KV with a configurable TTL (default 300 second
 
 ---
 
-## [Download Metrics](https://nellowtcs.me/updato/docs/guide/metrics/)
+## [Download Metrics](https://nellowtcs.me/updato/docs/guide/metrics/) (Guide)
 
 ---
 title: "Download Metrics"
@@ -816,7 +816,7 @@ Metrics are opt-in only. Pass a `DownloadMetrics` instance to the `Updato` confi
 
 ---
 
-## [Worker](https://nellowtcs.me/updato/docs/guide/worker/)
+## [Worker](https://nellowtcs.me/updato/docs/guide/worker/) (Guide)
 
 ---
 title: "Worker"

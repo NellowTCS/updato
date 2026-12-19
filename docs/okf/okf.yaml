@@ -1,11 +1,11 @@
-okf_version: 0.9.7
+okf_version: 1.0.0
 bundle:
   name: updato
   title: Updato
   description: ""
   url: "https://nellowtcs.me/updato/docs"
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-08T07:28:03.280Z"
+  generated_at: "2026-12-19T23:31:31.289Z"
   default_type: concept
 stats:
   concepts: 9
