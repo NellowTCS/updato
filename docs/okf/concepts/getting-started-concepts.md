@@ -4,10 +4,10 @@ title: "Core Concepts"
 description: "How Updato works: Action, Worker, and Client"
 source: "https://nellowtcs.me/updato/docs/getting-started/concepts/"
 path: /getting-started/concepts/
-updated: 2026-12-19
+updated: 2026-12-20
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-19T23:31:31.287Z"
+  generated_at: "2026-12-20T02:46:07.979Z"
 ---
 ---
 title: "Core Concepts"
