@@ -7,7 +7,7 @@ path: /guide/manifest/
 updated: 2026-12-20
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-20T02:46:07.980Z"
+  generated_at: "2026-12-20T03:13:44.867Z"
 ---
 ---
 title: "Manifest"
